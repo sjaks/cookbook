@@ -1,8 +1,33 @@
+/**
+ * 
+ * The calories of the following meals have been calculated. Others have not been
+ * checked and may be inaccurate. The aim is to calculate the rest at some point.
+ * 
+ * All aamu_ilta meals
+ * Kalaton salaatti
+ * Tortillat
+ * Kanaton keitto
+ * Täytetyt paprikat
+ * Ruisburgeri ja porkkanat
+ * Rahkaohukaiset, vanukas ja marjat
+ *
+ * To be calculated:
+ *
+ * Kasviscurry
+ * Uunisalaatti
+ * Wokki
+ * Nuudelit
+ * Kalaton keitto
+ * Makkarakeitto
+ * Sitruunaiset linssit ja muusi
+ * 
+ */
+
 const MEAL_OPTIONS = {
   aamu_ilta: [
     { nimi: "Ruisleivät kasviksilla ja jogurtti marjoilla", kcal: 335, favorite: true },
     { nimi: "Proteiinipannukakut banaanilla, marjoilla ja vanukkaalla", kcal: 315 },
-    { nimi: "Sämpylä kasviksilla ja jogurtti marjoilla", kcal: 500 }
+    { nimi: "Sämpylä kasviksilla ja jogurtti marjoilla", kcal: 520 }
   ],
 
   lounas_illallinen: [
