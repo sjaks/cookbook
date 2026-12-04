@@ -202,6 +202,14 @@ function resetApp() {
   render();
 }
 
+function resetButtonMarkup() {
+  return '<button class="ghost-btn danger-btn" id="reset-btn" type="button">Aloita alusta</button>';
+}
+
+function bindResetButton() {
+  document.getElementById("reset-btn").addEventListener("click", resetApp);
+}
+
 function setSelection(mealId, selection) {
   state.selections[mealId] = selection;
   saveState();
@@ -317,7 +325,7 @@ function renderMealPicker(mealId) {
     <div class="grid" id="meal-grid"></div>
     <div class="actions">
       <button class="custom-toggle" id="manual-btn">Mukautettu ateria</button>
-      <button class="ghost-btn danger-btn" id="cancel-btn">Peruuta</button>
+      ${resetButtonMarkup()}
     </div>
   `;
 
@@ -352,7 +360,7 @@ function renderMealPicker(mealId) {
     renderManualMealPicker(mealId);
   });
 
-  document.getElementById("cancel-btn").addEventListener("click", resetApp);
+  bindResetButton();
 }
 
 function renderManualMealPicker(mealId) {
@@ -466,7 +474,7 @@ function renderOtherFoodsPicker() {
     <div class="ingredients" id="ingredient-list"></div>
     <div class="actions">
       <button class="primary-btn" id="save-custom-btn">Laske summa</button>
-      <button class="ghost-btn danger-btn" id="cancel-btn">Peruuta</button>
+      ${resetButtonMarkup()}
     </div>
   `;
 
@@ -535,7 +543,7 @@ function renderOtherFoodsPicker() {
   searchEl.addEventListener("input", applyIngredientFilter);
   searchEl.addEventListener("change", applyIngredientFilter);
 
-  document.getElementById("cancel-btn").addEventListener("click", resetApp);
+  bindResetButton();
 
   document.getElementById("skip-btn").addEventListener("click", () => {
     clearSelection(mealId);
@@ -626,19 +634,14 @@ function renderSummary() {
 
     <div class="actions">
       <button class="ghost-btn" id="edit-muut-btn">Lisää ruokia</button>
-      <button class="primary-btn" id="reset-btn">Laske uusi päivä</button>
+      ${resetButtonMarkup()}
     </div>
   `;
 
+  bindResetButton();
   document.getElementById("edit-muut-btn").addEventListener("click", () => {
     state.completed = false;
     state.currentStep = STEP_CONFIG.findIndex((s) => s.id === "muut");
-    saveState();
-    render();
-  });
-
-  document.getElementById("reset-btn").addEventListener("click", () => {
-    state = createInitialState();
     saveState();
     render();
   });
