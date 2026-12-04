@@ -175,17 +175,16 @@ function updateCounter(previewKcal = 0) {
   progressEl.style.background = barColor;
 }
 
-function updateStepProgress(percent) {
-  const progress = Math.max(0, Math.min(percent, 100));
+function updateStepProgress(currentIndex) {
   const markers = [...stepProgressEl.children];
-  const currentIndex = Math.round((progress / 100) * (markers.length - 1));
+  const activeIndex = Math.max(0, Math.min(currentIndex, markers.length - 1));
 
-  const markerProgress = (currentIndex / (markers.length - 1)) * 100;
+  const markerProgress = (activeIndex / (markers.length - 1)) * 100;
   stepProgressEl.style.setProperty("--step-progress", `${markerProgress}%`);
   markers.forEach((marker, index) => {
-    marker.classList.toggle("is-complete", index < currentIndex);
-    marker.classList.toggle("is-current", index === currentIndex);
-    if (index === currentIndex) {
+    marker.classList.toggle("is-complete", index < activeIndex);
+    marker.classList.toggle("is-current", index === activeIndex);
+    if (index === activeIndex) {
       marker.setAttribute("aria-current", "step");
     } else {
       marker.removeAttribute("aria-current");
@@ -294,14 +293,14 @@ function render() {
   if (state.completed) {
     appShellEl.classList.remove("app-shell--wide");
     stepTitleEl.textContent = "Päivän yhteenveto";
-    updateStepProgress(100);
+    updateStepProgress(stepProgressEl.children.length - 1);
     renderSummary();
     return;
   }
 
   const step = STEP_CONFIG[state.currentStep];
   stepTitleEl.textContent = step.title;
-  updateStepProgress(((state.currentStep + 1) / (STEP_CONFIG.length + 1)) * 100);
+  updateStepProgress(state.currentStep + 1);
 
   if (step.id === "muut") {
     renderOtherFoodsPicker();
