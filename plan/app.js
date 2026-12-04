@@ -10,11 +10,13 @@ const STEP_CONFIG = [
   { id: "iltapala", title: "Valitse iltapala" },
   { id: "muut", title: "Lisää muut syödyt" }
 ];
+const OTHER_FOODS_STEP_INDEX = STEP_CONFIG.findIndex((step) => step.id === "muut");
 
 const appEl = document.getElementById("app");
 const appShellEl = document.querySelector(".app-shell");
 const stepTitleEl = document.getElementById("step-title");
 const topbarEl = document.getElementById("topbar");
+const counterCardEl = document.querySelector(".counter-card");
 const totalKcalEl = document.getElementById("total-kcal");
 const totalTargetEl = document.getElementById("total-target");
 const stepProgressEl = document.getElementById("step-progress");
@@ -126,8 +128,6 @@ function updateCounter(previewKcal = 0) {
   const consumption = state.calorieTarget || 2600;
   const deficitTarget = Math.max(0, Number(state.deficitTarget ?? 500));
   const eatableTarget = Math.max(0, consumption - deficitTarget);
-  const overTargetThreshold = 100;
-  const remainingToEatableTarget = Math.round(eatableTarget - kcal);
 
   totalKcalEl.textContent = String(Math.round(kcal));
   totalTargetEl.textContent = String(Math.round(eatableTarget));
@@ -140,36 +140,30 @@ function updateCounter(previewKcal = 0) {
       : 0
     : Math.max(0, Math.min((kcal / eatableTarget) * 100, 100));
 
-  let colorState = "topbar--green";
-  let barColor = "#4ade80";
-  const underTargetThreshold = 400;
+  let colorState = "blue";
+  let barColor = "#60a5fa";
+  const isIntakeReviewStep = state.completed ||
+    (state.setupDone && state.currentStep === OTHER_FOODS_STEP_INDEX);
 
-  if (kcal >= eatableTarget + overTargetThreshold) {
-    colorState = "topbar--red";
-    barColor = "#f87171";
-  } else if (kcal > eatableTarget) {
-    colorState = "topbar--orange";
-    barColor = "#fbbf24";
-  } else if (remainingToEatableTarget >= underTargetThreshold) {
-    colorState = "topbar--orange";
-    barColor = "#fbbf24";
-  } else {
-    colorState = "topbar--green";
-    barColor = "#4ade80";
+  if (isIntakeReviewStep) {
+    const difference = Math.round(kcal - eatableTarget);
+
+    if (difference < -400 || kcal >= consumption) {
+      colorState = "red";
+      barColor = "#f87171";
+    } else if (difference < -200 || difference > 100) {
+      colorState = "orange";
+      barColor = "#fbbf24";
+    } else {
+      colorState = "green";
+      barColor = "#4ade80";
+    }
   }
 
-  if (eatableTarget === 0 && kcal > 0 && kcal < overTargetThreshold) {
-    colorState = "topbar--orange";
-    barColor = "#fbbf24";
-  }
-
-  if (eatableTarget === 0 && kcal >= overTargetThreshold) {
-    colorState = "topbar--red";
-    barColor = "#f87171";
-  }
-
-  topbarEl.classList.remove("topbar--green", "topbar--orange", "topbar--red");
-  topbarEl.classList.add(colorState);
+  topbarEl.classList.remove("topbar--blue", "topbar--green", "topbar--orange", "topbar--red");
+  topbarEl.classList.add(`topbar--${colorState}`);
+  counterCardEl.classList.remove("counter-card--blue", "counter-card--green", "counter-card--orange", "counter-card--red");
+  counterCardEl.classList.add(`counter-card--${colorState}`);
 
   progressEl.style.width = pct + "%";
   progressEl.style.background = barColor;
