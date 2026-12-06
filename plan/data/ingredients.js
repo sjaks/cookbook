@@ -28,5 +28,7 @@ const INGREDIENT_OPTIONS = [
   { id: "siemensampyla", nimi: "Moniviljasiemensämpylä", kcal: 265, yksikko: "kpl" },
   { id: "myslipatukka", nimi: "Suklaamyslipatukka", kcal: 90, yksikko: "kpl" },
   { id: "kasvisleikkele", nimi: "Leipä: kasvisleikkele", kcal: 15, yksikko: "1 siivu" },
-  { id: "sulatejuusto", nimi: "Leipä: sulatejuustoviipale", kcal: 35, yksikko: "1 viipale" }
+  { id: "sulatejuusto", nimi: "Leipä: sulatejuustoviipale", kcal: 35, yksikko: "1 viipale" },
+  { id: "pieni_sitrushedelma", nimi: "Pieni sitrushedelmä", kcal: 30, yksikko: "1 kpl" },
+  { id: "kefir", nimi: "Kefir", kcal: 150, yksikko: "250 g lasillinen" },
 ];

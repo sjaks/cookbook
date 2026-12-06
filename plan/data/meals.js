@@ -43,6 +43,7 @@ const MEAL_OPTIONS = {
     { nimi: "Täytetyt paprikat", kcal: 375 },
     { nimi: "Sitruunaiset linssit ja muusi", kcal: 275 },
     { nimi: "Ruisburgeri ja porkkanat", kcal: 560 },
-    { nimi: "Rahkaohukaiset, vanukas ja marjat", kcal: 440, favorite: true }
+    { nimi: "Rahkaohukaiset, vanukas ja marjat", kcal: 440, favorite: true },
+    { nimi: "Makkarat, muusi ja herneet", kcal: 345 }
   ]
 };
