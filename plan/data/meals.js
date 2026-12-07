@@ -26,6 +26,7 @@
 const MEAL_OPTIONS = {
   aamu_ilta: [
     { nimi: "Ruisleivät kasviksilla ja jogurtti marjoilla", kcal: 335, favorite: true },
+    { nimi: "Kaurapuikula kasviksilla ja jogurtti marjoilla", kcal: 410 },
     { nimi: "Proteiinipannukakut banaanilla, marjoilla ja vanukkaalla", kcal: 315 },
     { nimi: "Sämpylä kasviksilla ja jogurtti marjoilla", kcal: 520 }
   ],
