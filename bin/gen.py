@@ -8,7 +8,8 @@ from pathlib import Path
 
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-RECIPE_DIR = ROOT_DIR / "recipe"
+RECIPE_SOURCE_DIR = ROOT_DIR / "recipe" / "src"
+RECIPE_OUTPUT_DIR = ROOT_DIR / "recipe"
 README_PATH = ROOT_DIR / "README.md"
 INDEX_PATH = ROOT_DIR / "index.html"
 BASE_URL = "https://sjaks.iki.fi/cookbook"
@@ -35,7 +36,7 @@ def load_recipe(recipe_path: Path) -> tuple[str, str]:
 def load_recipes() -> list[tuple[Path, str, str]]:
 	recipes: list[tuple[Path, str, str]] = []
 
-	for recipe_path in RECIPE_DIR.glob("*.md"):
+	for recipe_path in RECIPE_SOURCE_DIR.glob("*.md"):
 		title, body = load_recipe(recipe_path)
 		recipes.append((recipe_path, title, body))
 
@@ -200,7 +201,7 @@ def main() -> None:
 	INDEX_PATH.write_text(build_index_page(recipes), encoding="utf-8")
 
 	for recipe_path, title, body in recipes:
-		output_path = recipe_path.parent / recipe_path.stem / "index.html"
+		output_path = RECIPE_OUTPUT_DIR / recipe_path.stem / "index.html"
 		output_path.parent.mkdir(parents=True, exist_ok=True)
 		output_path.write_text(build_recipe_page(title, body), encoding="utf-8")
 
