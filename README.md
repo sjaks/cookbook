@@ -1,3 +1,5 @@
+Run `python3 bin/gen.py` to regenerate the HTML pages and this list.
+
 - [Aasiatacot](https://sjaks.iki.fi/cookbook/recipe/aasiatacot)
 - [Halloumibowl](https://sjaks.iki.fi/cookbook/recipe/halloumibowl)
 - [Jauhisdillat](https://sjaks.iki.fi/cookbook/recipe/jauhisdillat)
